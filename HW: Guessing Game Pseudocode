@@ -1,0 +1,39 @@
+BEGIN NumberGuessingGame
+
+    REPEAT
+        SET secretNumber = RANDOM number between 1 and 100
+        SET maxAttempts = 7
+        SET attempts = 0
+        SET hasWon = FALSE
+
+        PRINT "I have chosen a number between 1 and 100."
+        PRINT "You have 7 attempts to guess it."
+
+        WHILE attempts < maxAttempts AND hasWon = FALSE
+            PROMPT "Enter your guess: "
+            READ userGuess
+            INCREMENT attempts by 1
+
+            IF userGuess = secretNumber THEN
+                PRINT "Congratulations! You guessed the number in " + attempts + " attempts."
+                SET hasWon = TRUE
+            ELSE IF userGuess < secretNumber THEN
+                PRINT "Too low! Try again."
+            ELSE
+                PRINT "Too high! Try again."
+            END IF
+        END WHILE
+
+        IF hasWon = FALSE THEN
+            PRINT "Sorry, you did not guess the number."
+            PRINT "The secret number was " + secretNumber
+        END IF
+
+        PROMPT "Do you want to play again? (Y/N): "
+        READ playAgain
+
+    UNTIL playAgain = "N" OR playAgain = "n"
+
+    PRINT "Thanks for playing!"
+
+END NumberGuessingGame
